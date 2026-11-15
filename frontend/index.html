@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SakaKeja — Sign In & Verification</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/theme.css" />
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+    <!-- Wine-Red Header -->
+    <div class="bg-[#781228] p-6 text-white text-center">
+      <div class="inline-flex items-center gap-2 font-bold text-2xl tracking-wide">
+        <span class="bg-white text-[#781228] p-1.5 rounded-lg">🏠</span> SAKAKEJA
+      </div>
+      <p class="text-pink-100 text-sm mt-1">Trusted student homes near your campus</p>
+    </div>
+
+    <div class="p-6">
+      <!-- Auth Tabs -->
+      <div class="flex border-b border-gray-200 mb-6">
+        <button id="tab-login" class="flex-1 pb-2.5 text-sm font-semibold border-b-2 border-[#781228] text-[#781228]">
+          Sign In
+        </button>
+        <button id="tab-signup" class="flex-1 pb-2.5 text-sm font-semibold text-gray-500">
+          Create Account
+        </button>
+      </div>
+
+      <!-- Error Alert -->
+      <p id="auth-error" class="hidden mb-4 p-3 rounded-lg bg-red-50 text-red-700 text-xs font-medium"></p>
+
+      <!-- 1. Sign In Form -->
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Email Address</label>
+          <input type="email" id="login-email" required placeholder="amani@cuea.edu"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#781228]" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Password</label>
+          <input type="password" id="login-password" maxlength="15" required placeholder="••••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#781228]" />
+        </div>
+        <button type="submit"
+          class="w-full bg-[#781228] hover:bg-[#5e0d1f] text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Sign In
+        </button>
+      </form>
+
+      <!-- 2. Create Account Form -->
+      <form id="signup-form" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Full Name</label>
+          <input type="text" id="reg-name" maxlength="100" required placeholder="Amani Kamau"
+            class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Email Address (Code sent here)</label>
+          <input type="email" id="reg-email" maxlength="150" required placeholder="amani@cuea.edu"
+            class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Phone Number</label>
+          <input type="tel" id="reg-phone" maxlength="15" required placeholder="0712345678"
+            class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Registering As</label>
+          <select id="reg-role" class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm bg-white">
+            <option value="student">Student</option>
+            <option value="caretaker">Caretaker / Property Owner</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 mb-1">Password (Max 15 chars)</label>
+          <input type="password" id="reg-password" maxlength="15" required placeholder="Max 15 characters"
+            class="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-sm" />
+        </div>
+        <button type="submit"
+          class="w-full bg-[#781228] hover:bg-[#5e0d1f] text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Send Confirmation Code
+        </button>
+      </form>
+
+      <!-- 3. 6-Digit Email OTP Confirmation Form -->
+      <form id="otp-form" class="hidden space-y-4 text-center">
+        <div class="bg-pink-50 text-[#781228] p-3 rounded-xl text-xs">
+          We sent a 6-digit confirmation code to <strong id="otp-target-email"></strong>.
+        </div>
+        <input type="text" id="otp-code" maxlength="6" inputmode="numeric" required
+          class="w-full text-center tracking-[0.5em] font-bold text-xl px-4 py-3 rounded-xl border border-gray-300 focus:border-[#781228] focus:outline-none" />
+        <button type="submit"
+          class="w-full bg-[#231B1D] hover:bg-black text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Confirm Email & Continue
+        </button>
+      </form>
+
+      <!-- Quick UI Preview Bar (For Testing & UI Demos Without Backend) -->
+      <div class="mt-6 pt-4 border-t border-gray-100 text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2.5">
+          Quick UI Preview (Testing Mode)
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <button type="button"
+            onclick="localStorage.setItem('sakakeja_token','demo');localStorage.setItem('sakakeja_role','student');localStorage.setItem('sakakeja_name','Amani Kamau');location.href='./student.html'"
+            class="py-2 px-2 rounded-lg bg-pink-50 text-[#781228] font-semibold hover:bg-pink-100 transition">
+            Student View
+          </button>
+          <button type="button"
+            onclick="localStorage.setItem('sakakeja_token','demo');localStorage.setItem('sakakeja_role','caretaker');localStorage.setItem('sakakeja_name','Bob Smith');location.href='./caretaker.html'"
+            class="py-2 px-2 rounded-lg bg-gray-100 text-gray-700 font-semibold hover:bg-gray-200 transition">
+            Caretaker View
+          </button>
+          <button type="button"
+            onclick="localStorage.setItem('sakakeja_token','demo');localStorage.setItem('sakakeja_role','admin');localStorage.setItem('sakakeja_name','Admin User');location.href='./admin.html'"
+            class="py-2 px-2 rounded-lg bg-[#231B1D] text-white font-semibold hover:bg-black transition">
+            Admin Panel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/pages/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+:root {
+  --brand-wine: #781228;
+  --brand-wine-dark: #5e0d1f;
+  --brand-wine-soft: #f9eff1;
+  --brand-charcoal: #231b1d;
+  --surface-bg: #fafafa;
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: #1e191a;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom subtle scrollbars for tables & modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-wine);
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SakaKeja — Caretaker Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/theme.css" />
+</head>
+<body class="flex min-h-screen">
+  <aside class="w-64 bg-white border-r border-gray-100 flex flex-col justify-between p-5 shrink-0">
+    <div>
+      <div class="flex items-center gap-2.5 mb-8">
+        <div class="w-9 h-9 rounded-xl bg-[#781228] text-white flex items-center justify-center font-bold">🏠</div>
+        <span class="font-extrabold tracking-tight text-lg">SAKA<span class="text-[#781228]">KEJA</span></span>
+      </div>
+      <nav class="space-y-1.5 text-sm">
+        <button data-tab="properties" class="ct-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#F9EFF1] text-[#781228] font-semibold text-left">
+          <span>🏢</span> My Properties
+        </button>
+        <button data-tab="requests" class="ct-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-left">
+          <span>📅</span> Viewing & Booking Requests
+        </button>
+        <button data-tab="add-listing" class="ct-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-left">
+          <span>➕</span> Add New Property
+        </button>
+      </nav>
+    </div>
+
+    <div class="bg-[#231B1D] text-white rounded-2xl p-4">
+      <p class="text-xs text-pink-200 font-semibold uppercase">Caretaker Portal</p>
+      <p class="text-xs text-gray-300 mt-1">Keep vacant room counts and rates updated for students.</p>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col">
+    <header class="h-16 bg-white border-b border-gray-100 px-8 flex items-center justify-between">
+      <span class="text-sm font-medium text-gray-500">Property Management Console</span>
+      <div class="flex items-center gap-3 cursor-pointer" id="logout-btn" title="Click to Logout">
+        <div id="user-initials" class="w-9 h-9 rounded-xl bg-[#781228] text-white font-bold text-xs flex items-center justify-center">BS</div>
+        <div>
+          <p id="header-user-name" class="text-sm font-semibold leading-tight">Bob Smith</p>
+          <p id="header-user-role" class="text-xs text-gray-400 capitalize">Caretaker</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-8 max-w-6xl w-full mx-auto space-y-6">
+      <section id="tab-properties" class="ct-section bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <h2 class="font-bold text-lg mb-4">Managed Properties & Room Availability</h2>
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-gray-100 text-gray-500 text-xs">
+              <th class="pb-3">Property Name</th>
+              <th class="pb-3">Location</th>
+              <th class="pb-3">Room Type</th>
+              <th class="pb-3">Monthly Rent (KES)</th>
+              <th class="pb-3">Available Rooms</th>
+              <th class="pb-3">Admin Status</th>
+              <th class="pb-3">Quick Update</th>
+            </tr>
+          </thead>
+          <tbody id="ct-properties-body" class="divide-y divide-gray-100"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-requests" class="ct-section hidden bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <h2 class="font-bold text-lg mb-4">Student Viewing & Booking Requests</h2>
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-gray-100 text-gray-500 text-xs">
+              <th class="pb-3">Student</th>
+              <th class="pb-3">Property</th>
+              <th class="pb-3">Type</th>
+              <th class="pb-3">Preferred Date</th>
+              <th class="pb-3">Status</th>
+              <th class="pb-3">Action</th>
+            </tr>
+          </thead>
+          <tbody id="ct-requests-body" class="divide-y divide-gray-100"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-add-listing" class="ct-section hidden bg-white rounded-2xl border border-gray-100 p-6 shadow-sm max-w-2xl">
+        <h2 class="font-bold text-lg mb-4">Publish a New Student Accommodation</h2>
+        <form id="ct-create-form" class="space-y-4 text-sm">
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Property / Hostel Name</label>
+            <input type="text" id="ct-name" maxlength="150" required class="w-full border border-gray-200 rounded-xl px-3.5 py-2" />
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">Nearest Campus / Institution</label>
+              <select id="ct-institution" class="w-full border border-gray-200 rounded-xl px-3.5 py-2 bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">Neighbourhood / Location</label>
+              <input type="text" id="ct-location" maxlength="150" required placeholder="e.g., Ongata Rongai" class="w-full border border-gray-200 rounded-xl px-3.5 py-2" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">Room Type</label>
+              <select id="ct-room-type" class="w-full border border-gray-200 rounded-xl px-3.5 py-2 bg-white">
+                <option value="single">Single</option>
+                <option value="shared">Shared</option>
+                <option value="studio">Studio</option>
+                <option value="one_bedroom">One Bedroom</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">Monthly Rent (KES)</label>
+              <input type="number" id="ct-rent" step="0.01" min="1" required class="w-full border border-gray-200 rounded-xl px-3.5 py-2" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-600 mb-1">Vacant Rooms</label>
+              <input type="number" id="ct-rooms" min="0" required value="5" class="w-full border border-gray-200 rounded-xl px-3.5 py-2" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Available Amenities</label>
+            <div id="ct-amenities-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs bg-gray-50 p-3 rounded-xl border border-gray-100"></div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1">Description</label>
+            <textarea id="ct-desc" rows="3" placeholder="Distance to gate, water supply, security..." class="w-full border border-gray-200 rounded-xl px-3.5 py-2"></textarea>
+          </div>
+          <button type="submit" class="bg-[#781228] hover:bg-[#5e0d1f] text-white font-semibold px-6 py-2.5 rounded-xl transition">
+            Submit Listing for Vetting
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="./js/pages/caretaker.js"></script>
+</body>
+</html>
