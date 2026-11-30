@@ -2,7 +2,7 @@ import { Store } from "./store.js";
 import { handleMockRequest } from "./mockData.js";
 
 const API_BASE = "http://localhost:8000/api";
-const USE_MOCK_FALLBACK = true; // Set to false once Python + MySQL backend is live
+const USE_MOCK_FALLBACK = false; // Live Python + MySQL backend is active
 
 export async function apiFetch(endpoint, options = {}) {
   const controller = new AbortController();

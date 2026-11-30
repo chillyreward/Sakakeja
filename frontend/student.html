@@ -15,22 +15,23 @@
         <span class="font-extrabold tracking-tight text-lg">SAKA<span class="text-[#781228]">KEJA</span></span>
       </div>
       <nav class="space-y-1.5 text-sm">
-        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#F9EFF1] text-[#781228] font-semibold">
+        <button data-student-tab="overview" class="student-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#F9EFF1] text-[#781228] font-semibold text-left">
           <span>🏠</span> Overview
-        </a>
-        <a href="#listings-section" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50">
+        </button>
+        <button data-student-tab="overview" data-scroll-find="true" class="student-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-left">
           <span>🔍</span> Find a hostel
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50">
-          <span>🤍</span> Saved hostels
-        </a>
-        <a href="#" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50">
-          <span class="flex items-center gap-3"><span>💬</span> Messages</span>
-          <span class="bg-[#781228] text-white text-[11px] font-bold px-2 py-0.5 rounded-full">2</span>
-        </a>
-        <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50">
+        </button>
+        <button data-student-tab="saved" class="student-nav w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-left">
+          <span class="flex items-center gap-3"><span>🤍</span> Saved hostels</span>
+          <span id="saved-count-badge" class="bg-gray-200 text-gray-700 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button data-student-tab="messages" class="student-nav w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-left">
+          <span class="flex items-center gap-3"><span>💬</span> Messages & Inquiries</span>
+          <span id="requests-count-badge" class="bg-[#781228] text-white text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button data-student-tab="recently-viewed" class="student-nav w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 text-left">
           <span>🕒</span> Recently viewed
-        </a>
+        </button>
       </nav>
     </div>
 
@@ -56,52 +57,95 @@
       </div>
     </header>
 
-    <div class="p-8 max-w-6xl w-full mx-auto space-y-8">
-      <div>
-        <h1 class="text-2xl font-bold">Karibu back, <span id="greeting-name">Amani</span></h1>
-        <p class="text-sm text-gray-500 mt-0.5">Your next home might be closer than you think.</p>
-      </div>
+    <div class="p-8 max-w-6xl w-full mx-auto">
+      <!-- 1. OVERVIEW / SEARCH TAB -->
+      <section id="tab-overview" class="student-section space-y-8">
+        <div>
+          <h1 class="text-2xl font-bold">Karibu back, <span id="greeting-name">Amani</span></h1>
+          <p class="text-sm text-gray-500 mt-0.5">Your next home might be closer than you think.</p>
+        </div>
 
-      <section class="bg-[#781228] rounded-3xl p-8 text-white shadow-sm">
-        <span class="inline-block bg-white/15 text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full mb-3">
-          240+ Verified Spaces
-        </span>
-        <h2 class="text-3xl font-bold tracking-tight">Find a hostel that feels like home.</h2>
-        <p class="text-pink-100/90 text-sm mt-1 mb-6">Search trusted student homes near your campus.</p>
+        <section class="bg-[#781228] rounded-3xl p-8 text-white shadow-sm">
+          <span class="inline-block bg-white/15 text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full mb-3">
+            240+ Verified Spaces
+          </span>
+          <h2 class="text-3xl font-bold tracking-tight">Find a hostel that feels like home.</h2>
+          <p class="text-pink-100/90 text-sm mt-1 mb-6">Search trusted student homes near your campus.</p>
 
-        <form id="search-form" class="bg-white rounded-2xl p-2 flex flex-wrap md:flex-nowrap items-center gap-2 text-gray-800 max-w-3xl shadow-md">
-          <div class="flex items-center gap-2.5 flex-1 px-3">
-            <span class="text-gray-400">🔍</span>
-            <input type="text" id="search-query" placeholder="Campus, area or hostel name" class="w-full text-sm focus:outline-none" />
+          <form id="search-form" class="bg-white rounded-2xl p-2 flex flex-wrap md:flex-nowrap items-center gap-2 text-gray-800 max-w-3xl shadow-md">
+            <div class="flex items-center gap-2.5 flex-1 px-3">
+              <span class="text-gray-400">🔍</span>
+              <input type="text" id="search-query" placeholder="Campus, area or hostel name" class="w-full text-sm focus:outline-none" />
+            </div>
+            <select id="search-room-type" class="text-sm text-gray-600 border-l border-gray-200 px-3 py-2 focus:outline-none bg-transparent">
+              <option value="">All room types</option>
+              <option value="single">Single Room</option>
+              <option value="shared">Shared Room</option>
+              <option value="studio">Studio</option>
+              <option value="one_bedroom">One Bedroom</option>
+              <option value="other">Other</option>
+            </select>
+            <select id="search-max-rent" class="text-sm text-gray-600 border-l border-gray-200 px-3 py-2 focus:outline-none bg-transparent">
+              <option value="">Any price</option>
+              <option value="8000">Up to KES 8,000</option>
+              <option value="12000">Up to KES 12,000</option>
+              <option value="18000">Up to KES 18,000</option>
+            </select>
+            <button type="submit" class="bg-[#231B1D] hover:bg-black text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition">
+              Search
+            </button>
+          </form>
+        </section>
+
+        <section id="listings-section">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-lg font-bold">Explore popular areas & verified hostels</h3>
+              <p class="text-xs text-gray-500">Student-friendly neighbourhoods near major campuses</p>
+            </div>
           </div>
-          <select id="search-room-type" class="text-sm text-gray-600 border-l border-gray-200 px-3 py-2 focus:outline-none bg-transparent">
-            <option value="">All room types</option>
-            <option value="single">Single Room</option>
-            <option value="shared">Shared Room</option>
-            <option value="studio">Studio</option>
-            <option value="one_bedroom">One Bedroom</option>
-            <option value="other">Other</option>
-          </select>
-          <select id="search-max-rent" class="text-sm text-gray-600 border-l border-gray-200 px-3 py-2 focus:outline-none bg-transparent">
-            <option value="">Any price</option>
-            <option value="8000">Up to KES 8,000</option>
-            <option value="12000">Up to KES 12,000</option>
-            <option value="18000">Up to KES 18,000</option>
-          </select>
-          <button type="submit" class="bg-[#231B1D] hover:bg-black text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition">
-            Search
-          </button>
-        </form>
+          <div id="accommodations-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        </section>
       </section>
 
-      <section id="listings-section">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h3 class="text-lg font-bold">Explore popular areas & verified hostels</h3>
-            <p class="text-xs text-gray-500">Student-friendly neighbourhoods near major campuses</p>
-          </div>
+      <!-- 2. SAVED HOSTELS TAB -->
+      <section id="tab-saved" class="student-section hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold">Saved Hostels</h2>
+          <p class="text-sm text-gray-500 mt-0.5">Properties you bookmarked for comparison and future bookings.</p>
         </div>
-        <div id="accommodations-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+        <div id="saved-accommodations-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- 3. MESSAGES & INQUIRIES TAB -->
+      <section id="tab-messages" class="student-section hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold">My Viewing & Booking Inquiries</h2>
+          <p class="text-sm text-gray-500 mt-0.5">Real-time status updates on requests sent to property caretakers.</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 overflow-hidden">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-gray-100 text-gray-500 text-xs">
+                <th class="pb-3">Property Name</th>
+                <th class="pb-3">Inquiry Type</th>
+                <th class="pb-3">Preferred Date</th>
+                <th class="pb-3">Student Message</th>
+                <th class="pb-3">Status</th>
+              </tr>
+            </thead>
+            <tbody id="student-requests-body" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. RECENTLY VIEWED TAB -->
+      <section id="tab-recently-viewed" class="student-section hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold">Recently Viewed Hostels</h2>
+          <p class="text-sm text-gray-500 mt-0.5">Accommodations you have inspected during your session.</p>
+        </div>
+        <div id="recent-accommodations-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
       </section>
     </div>
   </main>
@@ -130,7 +174,9 @@
           <label class="block text-xs font-semibold text-gray-600 mb-1">Message to Caretaker</label>
           <textarea id="modal-message" rows="3" placeholder="Hi, I'd like to inspect this room..." class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm"></textarea>
         </div>
-        <button type="submit" class="w-full bg-[#781228] text-white font-semibold py-2.5 rounded-xl text-sm">Submit Request</button>
+        <button id="booking-submit-btn" type="submit" class="w-full bg-[#781228] hover:bg-[#5e0d1f] text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Submit Request
+        </button>
       </form>
     </div>
   </div>

@@ -86,14 +86,18 @@
 
       <!-- 3. 6-Digit Email OTP Confirmation Form -->
       <form id="otp-form" class="hidden space-y-4 text-center">
-        <div class="bg-pink-50 text-[#781228] p-3 rounded-xl text-xs">
-          We sent a 6-digit confirmation code to <strong id="otp-target-email"></strong>.
+        <div class="bg-pink-50 text-[#781228] p-3 rounded-xl text-xs space-y-1">
+          <p>We sent a 6-digit confirmation code to <strong id="otp-target-email"></strong>.</p>
+          <p class="text-[11px] text-[#781228]/80 font-medium">💡 Tip: Enter <strong class="underline">123456</strong> or check your backend terminal console.</p>
         </div>
-        <input type="text" id="otp-code" maxlength="6" inputmode="numeric" required
+        <input type="text" id="otp-code" maxlength="6" inputmode="numeric" required placeholder="123456"
           class="w-full text-center tracking-[0.5em] font-bold text-xl px-4 py-3 rounded-xl border border-gray-300 focus:border-[#781228] focus:outline-none" />
-        <button type="submit"
+        <button id="otp-submit-btn" type="submit"
           class="w-full bg-[#231B1D] hover:bg-black text-white font-semibold py-2.5 rounded-xl text-sm transition">
           Confirm Email & Continue
+        </button>
+        <button id="otp-back-btn" type="button" class="text-xs text-gray-500 hover:text-[#781228] underline">
+          ← Change email or edit details
         </button>
       </form>
 
